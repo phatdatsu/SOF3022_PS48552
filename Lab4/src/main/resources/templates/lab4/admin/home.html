@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:replace="~{lab4/layout/main :: layout(~{::title}, ~{::section})}">
+
+<head>
+    <title th:text="#{title.home}">Trang chủ</title>
+</head>
+
+<body>
+    <section>
+        <div class="p-4 bg-light rounded border">
+            <h2 th:text="#{title.home}">Trang chủ quản trị</h2>
+            <p class="mt-2">Chào mừng đến với khu vực quản trị sản phẩm. Chọn menu phía trên để thao tác.</p>
+            <a th:href="@{/lab4/product/form}" class="btn btn-primary" th:text="#{menu.product}">Quản lý sản phẩm</a>
+        </div>
+    </section>
+</body>
+
+</html>

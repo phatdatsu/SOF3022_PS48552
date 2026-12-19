@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:replace="~{lab4/layout/main :: layout(~{::title}, ~{::section})}">
+
+<head>
+    <title th:text="#{title.about}">Giới thiệu</title>
+</head>
+
+<body>
+    <section>
+        <div class="p-4 bg-light rounded border">
+            <h2 th:text="#{title.about}">Giới thiệu hệ thống</h2>
+            <p class="mt-2">Ứng dụng quản lý sản phẩm xây dựng bằng Spring Boot, Thymeleaf Data Binding, Bean Validation
+                và đa ngôn ngữ (i18n).</p>
+        </div>
+    </section>
+</body>
+
+</html>

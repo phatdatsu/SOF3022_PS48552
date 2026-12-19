@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html th:replace="~{lab4/layout :: layout(~{::title}, ~{::section}, 'about')}"
+      xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title th:text="#{page.about.title}">Giới thiệu hệ thống</title>
+</head>
+<body>
+<section>
+    <div class="panel">
+        <small class="eyebrow" th:text="#{about.eyebrow}">THÔNG TIN HỆ THỐNG</small>
+        <h2 th:text="#{about.heading}">Giới thiệu hệ thống quản lý sản phẩm</h2>
+        <p th:text="#{about.lead}">Mô tả hệ thống quản lý sản phẩm.</p>
+
+        <div class="feature-grid">
+            <div class="feature-item">
+                <h3 th:text="#{about.arch.title}">Kiến trúc &amp; Công nghệ sử dụng</h3>
+                <ul>
+                    <li th:text="#{about.arch.item1}">Spring Boot Web &amp; Thymeleaf</li>
+                    <li th:text="#{about.arch.item2}">Jakarta Bean Validation</li>
+                    <li th:text="#{about.arch.item3}">MultipartFile Upload</li>
+                    <li th:text="#{about.arch.item4}">Thymeleaf Layout &amp; i18n</li>
+                </ul>
+            </div>
+            <div class="feature-item">
+                <h3 th:text="#{about.contact.title}">Thông tin học phần</h3>
+                <p th:text="#{about.contact.course}">Môn học: SOF3022</p>
+                <p th:text="#{about.contact.lab}">Bài thực hành: Lab 4</p>
+            </div>
+        </div>
+
+        <div class="action-links">
+            <a class="action" th:href="@{/lab4/product/form}" th:text="#{about.btn.goForm}">Đi tới form thêm sản phẩm</a>
+            <a class="action secondary" th:href="@{/lab4/home}" th:text="#{about.btn.goHome}">Quay lại trang chủ</a>
+        </div>
+    </div>
+</section>
+</body>
+</html>
