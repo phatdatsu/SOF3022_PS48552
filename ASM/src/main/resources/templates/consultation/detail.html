@@ -1,9 +1,0 @@
-<!doctype html>
-<html xmlns:th="http://www.thymeleaf.org" th:replace="~{layout/main :: layout(~{::title}, ~{::section}, 'consultation')}">
-<head><title>Chi tiết gói tư vấn</title></head><body><section>
-<h2 class="mb-3">Chi tiết gói tư vấn</h2>
-<div class="alert alert-success" th:if="${message != null}" th:text="${message}"></div>
-<div class="alert alert-danger" th:if="${error != null}" th:text="${error}"></div>
-<div class="card p-3 shadow-sm mb-3"><img class="pkg-thumb me-2" th:src="${pkg.image.startsWith('upload:') ? '/uploads/' + pkg.image.substring(7) : '/images/' + pkg.image}" th:alt="${pkg.name}"><h3 th:text="${pkg.name}"></h3><p th:text="${pkg.description}"></p><p th:text="|${pkg.categoryName} · ${pkg.price} đ · ${pkg.duration} phút|"></p><form method="post" th:action="@{/cart/add/{id}(id=${pkg.id})}" th:if="${session.role == null or session.role == 'STUDENT'}"><input type="hidden" name="_csrf" th:value="${session.csrf}"><button class="btn btn-primary">Thêm vào giỏ</button>
-<a class="btn btn-outline-primary" th:href="@{/booking/form(packageId=${pkg.id})}" th:text="#{home.btn.book}">Đặt trực tiếp</a></form></div><h4>Cùng loại</h4><div class="row g-3 mb-4"><div class="col-md-4" th:each="p : ${relatedPackages}"><div class="card p-3 shadow-sm mb-3"><img class="pkg-thumb me-2" th:src="${p.image.startsWith('upload:') ? '/uploads/' + p.image.substring(7) : '/images/' + p.image}" th:alt="${p.name}"><h5 th:text="${p.name}"></h5><p th:text="${p.description}"></p><strong th:text="|${p.price} đ · ${p.duration} phút|"></strong><div class="mt-2"><a class="btn btn-outline-primary" th:href="@{/consultation/detail/{id}(id=${p.id})}">Chi tiết</a></div></div></div></div>
-</section></body></html>

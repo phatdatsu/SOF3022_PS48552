@@ -1,8 +1,0 @@
-<!doctype html>
-<html xmlns:th="http://www.thymeleaf.org" th:replace="~{layout/main :: layout(~{::title}, ~{::section}, '')}">
-<head><title>403 — Không đủ quyền</title></head><body><section>
-<h2 class="mb-3">403 — Không đủ quyền</h2>
-<div class="alert alert-success" th:if="${message != null}" th:text="${message}"></div>
-<div class="alert alert-danger" th:if="${error != null}" th:text="${error}"></div>
-<a class="btn btn-outline-primary" th:href="@{/home/index}">Trang chủ</a>
-</section></body></html>

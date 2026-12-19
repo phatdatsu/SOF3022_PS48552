@@ -1,8 +1,0 @@
-<!doctype html>
-<html xmlns:th="http://www.thymeleaf.org" th:replace="~{layout/main :: layout(~{::title}, ~{::section}, 'login')}">
-<head><title>Đăng nhập</title></head><body><section>
-<h2 class="mb-3">Đăng nhập</h2>
-<div class="alert alert-success" th:if="${message != null}" th:text="${message}"></div>
-<div class="alert alert-danger" th:if="${error != null}" th:text="${error}"></div>
-<div class="card p-3 shadow-sm mb-3"><form method="post" th:action="@{/auth/login}" ><input type="hidden" name="_csrf" th:value="${session.csrf}"><label class="form-label">Tên đăng nhập</label><input class="form-control mb-2" type="text" name="username" required><label class="form-label">Mật khẩu</label><input class="form-control mb-2" type="password" name="password" required><button class="btn btn-primary">Đăng nhập</button></form><a class="btn btn-outline-primary" th:href="@{/account/sign-up}">Đăng ký</a><a class="btn btn-outline-primary" th:href="@{/account/forgot-password}">Quên mật khẩu</a></div>
-</section></body></html>

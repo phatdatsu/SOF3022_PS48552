@@ -1,8 +1,0 @@
-<!doctype html>
-<html xmlns:th="http://www.thymeleaf.org" th:replace="~{layout/main :: layout(~{::title}, ~{::section}, '')}">
-<head><title>Đăng ký sinh viên</title></head><body><section>
-<h2 class="mb-3">Đăng ký sinh viên</h2>
-<div class="alert alert-success" th:if="${message != null}" th:text="${message}"></div>
-<div class="alert alert-danger" th:if="${error != null}" th:text="${error}"></div>
-<div class="card p-3 shadow-sm mb-3"><form method="post" th:action="@{/account/sign-up}" ><input type="hidden" name="_csrf" th:value="${session.csrf}"><label class="form-label">Tên đăng nhập</label><input class="form-control mb-2" type="text" name="username" required maxlength="50"><label class="form-label">Họ tên</label><input class="form-control mb-2" type="text" name="fullname" required maxlength="100"><label class="form-label">Email</label><input class="form-control mb-2" type="email" name="email" required><label class="form-label">Mật khẩu (tối thiểu 8 ký tự)</label><input class="form-control mb-2" type="password" name="password" required minlength="8"><button class="btn btn-primary">Đăng ký</button></form></div>
-</section></body></html>
