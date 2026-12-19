@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html th:replace="~{lab4/layout :: layout(~{::title}, ~{::section}, 'form')}"
+      xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title th:text="#{page.form.title}">Thêm sản phẩm mới</title>
+</head>
+<body>
+<section>
+    <div class="panel">
+        <div class="section-heading">
+            <div>
+                <small class="eyebrow" th:text="#{form.eyebrow}">QUẢN LÝ SẢN PHẨM</small>
+                <h2 th:text="#{form.heading}">Thêm sản phẩm mới</h2>
+            </div>
+        </div>
+        <p th:text="#{form.subtitle}">Nhập thông tin sản phẩm bên dưới.</p>
+
+        <div class="alert alert-success" th:if="${success}" th:text="#{form.success}">
+            Dữ liệu sản phẩm hợp lệ
+        </div>
+
+        <form th:action="@{/lab4/product/save}"
+              th:object="${product}"
+              method="post"
+              enctype="multipart/form-data"
+              novalidate>
+
+            <div class="alert alert-danger" th:if="${#fields.hasAnyErrors()}" th:text="#{form.error.summary}">
+                Vui lòng kiểm tra lại dữ liệu đã nhập
+            </div>
+
+            <input type="hidden" th:field="*{image}">
+
+            <div class="form-grid">
+                <div class="form-group">
+                    <label for="id">
+                        <span th:text="#{product.id}">Mã sản phẩm</span><span class="req">*</span>
+                    </label>
+                    <input id="id" type="text" th:field="*{id}"
+                           th:placeholder="#{product.id.placeholder}"
+                           class="form-control"
+                           th:classappend="${#fields.hasErrors('id')} ? ' is-invalid' : ''">
+                    <span class="field-error" th:if="${#fields.hasErrors('id')}" th:errors="*{id}"></span>
+                </div>
+
+                <div class="form-group">
+                    <label for="name">
+                        <span th:text="#{product.name}">Tên sản phẩm</span><span class="req">*</span>
+                    </label>
+                    <input id="name" type="text" th:field="*{name}"
+                           th:placeholder="#{product.name.placeholder}"
+                           class="form-control"
+                           th:classappend="${#fields.hasErrors('name')} ? ' is-invalid' : ''">
+                    <span class="field-error" th:if="${#fields.hasErrors('name')}" th:errors="*{name}"></span>
+                </div>
+
+                <div class="form-group">
+                    <label for="price">
+                        <span th:text="#{product.price}">Giá bán</span><span class="req">*</span>
+                    </label>
+                    <input id="price" type="number" step="0.01" th:field="*{price}"
+                           th:placeholder="#{product.price.placeholder}"
+                           class="form-control"
+                           th:classappend="${#fields.hasErrors('price')} ? ' is-invalid' : ''">
+                    <span class="field-error" th:if="${#fields.hasErrors('price')}" th:errors="*{price}"></span>
+                </div>
+
+                <div class="form-group">
+                    <label for="quantity">
+                        <span th:text="#{product.quantity}">Số lượng tồn kho</span><span class="req">*</span>
+                    </label>
+                    <input id="quantity" type="number" th:field="*{quantity}"
+                           th:placeholder="#{product.quantity.placeholder}"
+                           class="form-control"
+                           th:classappend="${#fields.hasErrors('quantity')} ? ' is-invalid' : ''">
+                    <span class="field-error" th:if="${#fields.hasErrors('quantity')}" th:errors="*{quantity}"></span>
+                </div>
+
+                <div class="form-group">
+                    <label for="importDate">
+                        <span th:text="#{product.importDate}">Ngày nhập hàng</span><span class="req">*</span>
+                    </label>
+                    <input id="importDate" type="date" th:field="*{importDate}"
+                           class="form-control"
+                           th:classappend="${#fields.hasErrors('importDate')} ? ' is-invalid' : ''">
+                    <span class="field-error" th:if="${#fields.hasErrors('importDate')}" th:errors="*{importDate}"></span>
+                </div>
+
+                <div class="form-group">
+                    <label for="categoryId">
+                        <span th:text="#{product.categoryId}">Loại sản phẩm</span><span class="req">*</span>
+                    </label>
+                    <select id="categoryId" th:field="*{categoryId}"
+                            class="form-control"
+                            th:classappend="${#fields.hasErrors('categoryId')} ? ' is-invalid' : ''">
+                        <option value="" th:text="#{product.category.placeholder}">-- Chọn loại sản phẩm --</option>
+                        <option th:each="cat : ${categories}"
+                                th:value="${cat.key}"
+                                th:text="#{${cat.value}}"></option>
+                    </select>
+                    <span class="field-error" th:if="${#fields.hasErrors('categoryId')}" th:errors="*{categoryId}"></span>
+                </div>
+
+                <div class="form-group">
+                    <label for="managerEmail" th:text="#{product.managerEmail}">Email người phụ trách</label>
+                    <input id="managerEmail" type="email" th:field="*{managerEmail}"
+                           th:placeholder="#{product.managerEmail.placeholder}"
+                           class="form-control"
+                           th:classappend="${#fields.hasErrors('managerEmail')} ? ' is-invalid' : ''">
+                    <span class="field-error" th:if="${#fields.hasErrors('managerEmail')}" th:errors="*{managerEmail}"></span>
+                </div>
+
+                <div class="form-group">
+                    <label for="available" th:text="#{product.available}">Trạng thái kinh doanh</label>
+                    <label class="checkbox-row" for="available">
+                        <input id="available" type="checkbox" th:field="*{available}">
+                        <span th:text="#{product.available.active}">Đang kinh doanh</span>
+                    </label>
+                </div>
+
+                <div class="form-group full">
+                    <label for="imageFile" th:text="#{product.image}">Ảnh sản phẩm</label>
+                    <div class="upload-box">
+                        <img class="upload-preview" th:src="@{${imagePreviewUrl}}" alt="Product preview">
+                        <div class="upload-meta">
+                            <input id="imageFile" name="imageFile" type="file" accept="image/*" class="form-control">
+                            <small>
+                                <span th:text="#{product.image.current}">Tên file ảnh hiện tại:</span>
+                                <strong th:text="*{image}">default-product.svg</strong>
+                                · <span th:text="#{product.image.note}">Nếu không chọn ảnh mới, dùng ảnh mặc định.</span>
+                            </small>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-group full">
+                    <label for="description" th:text="#{product.description}">Mô tả ngắn</label>
+                    <textarea id="description" th:field="*{description}"
+                              th:placeholder="#{product.description.placeholder}"
+                              class="form-control"
+                              th:classappend="${#fields.hasErrors('description')} ? ' is-invalid' : ''"></textarea>
+                    <span class="field-error" th:if="${#fields.hasErrors('description')}" th:errors="*{description}"></span>
+                </div>
+            </div>
+
+            <div class="action-links">
+                <button type="submit" class="action" th:text="#{form.btn.save}">Lưu sản phẩm</button>
+                <a class="action secondary" th:href="@{/lab4/product/form}" th:text="#{form.btn.reset}">Làm mới form</a>
+            </div>
+        </form>
+    </div>
+
+    <div class="panel" th:if="${submittedProduct != null}">
+        <h2 th:text="#{result.heading}">Thông tin sản phẩm đã nhận</h2>
+        <div class="result-grid">
+            <img class="result-image" th:src="@{${imagePreviewUrl}}" th:alt="${submittedProduct.name}">
+            <div class="table-wrap">
+                <table class="kv-table">
+                    <tbody>
+                    <tr>
+                        <th th:text="#{product.id}">Mã sản phẩm</th>
+                        <td class="code" th:text="${submittedProduct.id}">SP001</td>
+                    </tr>
+                    <tr>
+                        <th th:text="#{product.name}">Tên sản phẩm</th>
+                        <td th:text="${submittedProduct.name}">Laptop</td>
+                    </tr>
+                    <tr>
+                        <th th:text="#{product.price}">Giá bán</th>
+                        <td th:text="${#numbers.formatDecimal(submittedProduct.price, 0, 'COMMA', 2, 'POINT')}">15,990,000.00</td>
+                    </tr>
+                    <tr>
+                        <th th:text="#{product.quantity}">Số lượng tồn kho</th>
+                        <td th:text="${submittedProduct.quantity}">10</td>
+                    </tr>
+                    <tr>
+                        <th th:text="#{product.importDate}">Ngày nhập hàng</th>
+                        <td th:text="${#dates.format(submittedProduct.importDate, 'dd/MM/yyyy')}">26/11/2026</td>
+                    </tr>
+                    <tr>
+                        <th th:text="#{product.available}">Trạng thái kinh doanh</th>
+                        <td>
+                            <span class="tag success" th:if="${submittedProduct.available}" th:text="#{result.status.active}">Đang kinh doanh</span>
+                            <span class="tag danger" th:unless="${submittedProduct.available}" th:text="#{result.status.inactive}">Ngừng kinh doanh</span>
+                        </td>
+                    </tr>
+                    <tr>
+                        <th th:text="#{product.categoryId}">Loại sản phẩm</th>
+                        <td th:text="${categories[submittedProduct.categoryId] != null ? #messages.msg(categories[submittedProduct.categoryId]) : submittedProduct.categoryId}">Laptop</td>
+                    </tr>
+                    <tr>
+                        <th th:text="#{result.imageName}">Tên ảnh sản phẩm</th>
+                        <td th:text="${submittedProduct.image}">default-product.svg</td>
+                    </tr>
+                    <tr>
+                        <th th:text="#{product.managerEmail}">Email người phụ trách</th>
+                        <td th:text="${#strings.isEmpty(submittedProduct.managerEmail) ? #messages.msg('result.none') : submittedProduct.managerEmail}">manager@polystore.vn</td>
+                    </tr>
+                    <tr>
+                        <th th:text="#{product.description}">Mô tả ngắn</th>
+                        <td th:text="${#strings.isEmpty(submittedProduct.description) ? #messages.msg('result.none') : submittedProduct.description}">Mô tả</td>
+                    </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</section>
+</body>
+</html>

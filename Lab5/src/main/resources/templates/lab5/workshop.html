@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Lab 5 - Đăng ký Workshop</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+
+<body class="bg-light">
+
+    <div class="container py-4">
+
+        <div class="d-flex justify-content-between align-items-center mb-3">
+            <div>
+                <h3 class="mb-0 text-primary">
+                    Hệ Thống Đăng Ký Workshop
+                </h3>
+
+                <small class="text-muted" th:text="${organizer} + ' | Học kỳ: ' + ${semester}">
+                </small>
+            </div>
+
+            <a href="/lab5/scope-test" class="btn btn-outline-dark">
+                Sang trang kiểm tra Bean Scope (Bài 3) →
+            </a>
+        </div>
+
+        <!-- Thông báo thành công -->
+        <div th:if="${successMsg}" class="alert alert-success">
+
+            <strong th:text="${successMsg}"></strong>
+
+            <div class="mt-1 text-dark" th:text="${notiOutput}">
+            </div>
+        </div>
+
+        <!-- Thông báo lỗi -->
+        <div th:if="${errorMsg}" class="alert alert-danger" th:text="${errorMsg}">
+        </div>
+
+        <!-- Danh sách Workshop -->
+        <div class="card mb-4 shadow-sm">
+
+            <div class="card-header fw-bold">
+                1. Danh sách Workshop mở đăng ký
+            </div>
+
+            <div class="card-body p-0">
+
+                <table class="table table-bordered mb-0">
+
+                    <thead class="table-secondary">
+                        <tr>
+                            <th>Mã WS</th>
+                            <th>Tên Workshop</th>
+                            <th>Diễn giả</th>
+                            <th>Ngày tổ chức</th>
+                            <th>Chỗ còn lại</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        <tr th:each="ws : ${workshops}">
+
+                            <td th:text="${ws.id}"></td>
+
+                            <td th:text="${ws.title}"></td>
+
+                            <td th:text="${ws.speaker}"></td>
+
+                            <td th:text="${ws.date}"></td>
+
+                            <td>
+                                <span th:text="${maxSlots - ws.registeredCount} + '/' + ${maxSlots}" th:classappend="${ws.registeredCount >= maxSlots}
+                            ? 'badge bg-danger'
+                            : 'badge bg-success'">
+                                </span>
+                            </td>
+
+                        </tr>
+
+                    </tbody>
+
+                </table>
+            </div>
+        </div>
+
+        <div class="row g-4">
+
+            <!-- Form đăng ký -->
+            <div class="col-md-6">
+
+                <div class="card shadow-sm h-100">
+
+                    <div class="card-header fw-bold">
+                        2. Sinh viên đăng ký tham gia
+                    </div>
+
+                    <div class="card-body">
+
+                        <form action="/lab5/workshop/register" method="post">
+
+                            <div class="mb-2">
+                                <label class="form-label">
+                                    Mã sinh viên
+                                </label>
+
+                                <input type="text" name="studentId" class="form-control" value="PS48552" required>
+                            </div>
+
+                            <div class="mb-2">
+                                <label class="form-label">
+                                    Họ và tên
+                                </label>
+
+                                <input type="text" name="studentName" class="form-control" value="Trương Phát Đạt"
+                                    required>
+                            </div>
+
+                            <div class="mb-2">
+                                <label class="form-label">
+                                    Email nhận thông báo
+                                </label>
+
+                                <input type="email" name="email" class="form-control"
+                                    value="truongphatdat2211@gmail.com" required>
+                            </div>
+
+                            <div class="mb-3">
+                                <label class="form-label">
+                                    Chọn Workshop
+                                </label>
+
+                                <select name="workshopId" class="form-select">
+
+                                    <option th:each="ws : ${workshops}" th:value="${ws.id}"
+                                        th:text="${ws.id} + ' - ' + ${ws.title}">
+                                    </option>
+
+                                </select>
+                            </div>
+
+                            <button type="submit" class="btn btn-primary w-100">
+                                Đăng ký ngay
+                            </button>
+
+                        </form>
+
+                    </div>
+                </div>
+            </div>
+
+            <!-- Chọn phương thức thông báo -->
+            <div class="col-md-6">
+
+                <div class="card shadow-sm h-100">
+
+                    <div class="card-header fw-bold">
+                        3. Admin / Giảng viên:
+                        Chọn kênh gửi thông báo (@Qualifier)
+                    </div>
+
+                    <div class="card-body">
+
+                        <form action="/lab5/workshop/notify-preview" method="post">
+
+                            <div class="mb-2">
+
+                                <label class="form-label">
+                                    Chọn phương thức thông báo
+                                </label>
+
+                                <select name="channel" class="form-select">
+
+                                    <option value="email" th:selected="${selectedChannel == 'email'}">
+                                        Email Notification
+                                    </option>
+
+                                    <option value="sms" th:selected="${selectedChannel == 'sms'}">
+                                        SMS Giả lập
+                                    </option>
+
+                                    <option value="web" th:selected="${selectedChannel == 'web'}">
+                                        Website Notification
+                                    </option>
+
+                                </select>
+                            </div>
+
+                            <div class="mb-2">
+
+                                <label class="form-label">
+                                    Người nhận (Email / SĐT / MSSV)
+                                </label>
+
+                                <input type="text" name="target" class="form-control"
+                                    value="truongphatdat2211@gmail.com" required>
+                            </div>
+
+                            <div class="mb-3">
+
+                                <label class="form-label">
+                                    Mã Workshop
+                                </label>
+
+                                <select name="workshopId" class="form-select">
+
+                                    <option th:each="ws : ${workshops}" th:value="${ws.id}" th:text="${ws.id}">
+                                    </option>
+
+                                </select>
+                            </div>
+
+                            <button type="submit" class="btn btn-warning w-100">
+                                Gửi thử thông báo
+                            </button>
+
+                        </form>
+
+                        <div th:if="${adminNotiResult}" class="alert alert-info mt-3 mb-0" th:text="${adminNotiResult}">
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Danh sách đăng ký -->
+        <div class="card mt-4 shadow-sm">
+
+            <div class="card-header fw-bold">
+                Danh sách đã ghi nhận trong bộ nhớ
+            </div>
+
+            <div class="card-body p-0">
+
+                <table class="table table-sm mb-0">
+
+                    <thead>
+                        <tr>
+                            <th>MSSV</th>
+                            <th>Họ tên</th>
+                            <th>Email</th>
+                            <th>Workshop</th>
+                            <th>Thời gian</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        <tr th:each="r : ${registrations}">
+
+                            <td th:text="${r.studentId}"></td>
+
+                            <td th:text="${r.studentName}"></td>
+
+                            <td th:text="${r.email}"></td>
+
+                            <td th:text="${r.workshopTitle}"></td>
+
+                            <td th:text="${r.registeredAt}"></td>
+
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+        </div>
+
+    </div>
+
+</body>
+
+</html>

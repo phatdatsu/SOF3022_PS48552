@@ -1,0 +1,76 @@
+<div xmlns:th="http://www.thymeleaf.org" th:fragment="table" class="card shadow-sm">
+
+    <div class="card-header bg-dark text-white">
+
+        <h5 class="mb-0">Danh sách Workshop</h5>
+
+    </div>
+
+    <div class="table-responsive">
+
+        <table class="table table-hover align-middle mb-0">
+
+            <thead class="table-light">
+
+                <tr>
+                    <th>ID</th>
+                    <th>Tiêu đề</th>
+                    <th>Chủ đề</th>
+                    <th>Học phí</th>
+                    <th>Ngày tổ chức</th>
+                    <th>Số chỗ</th>
+                    <th>Thao tác</th>
+                </tr>
+
+            </thead>
+
+            <tbody>
+
+                <tr th:each="ws : ${page.content}">
+
+                    <td th:text="${ws.id}"></td>
+
+                    <td th:text="${ws.title}"></td>
+
+                    <td th:text="${ws.topic}"></td>
+
+                    <td th:text="${ws.fee}"></td>
+
+                    <td th:text="${ws.eventDate}"></td>
+
+                    <td th:text="${ws.capacity}"></td>
+
+                    <td>
+
+                        <a th:href="@{/lab6/workshop(edit=${ws.id})}" class="btn btn-warning btn-sm">
+                            Sửa
+                        </a>
+
+                        <form method="post" class="d-inline" th:action="@{/lab6/workshop/delete/{id}
+                                      (id=${ws.id})}" onsubmit="return confirm('Bạn có muốn xóa workshop này?')">
+
+                            <button type="submit" class="btn btn-danger btn-sm">
+                                Xóa
+                            </button>
+
+                        </form>
+
+                    </td>
+
+                </tr>
+
+                <tr th:if="${page.empty}">
+
+                    <td colspan="7" class="text-center text-muted">
+                        Chưa có workshop
+                    </td>
+
+                </tr>
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>

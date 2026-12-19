@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Poly Store - Dashboard bán hàng</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<main class="container">
+    <header class="topbar">
+        <div>
+            <small class="eyebrow">QUẢN TRỊ HỆ THỐNG</small>
+            <h1 th:text="${#strings.capitalizeWords(dashboard.storeName)}">Poly Store</h1>
+            <p th:text="${dashboard.description}">Mô tả cửa hàng</p>
+        </div>
+        <div class="admin">Xin chào, <strong th:text="${dashboard.adminName}">Quản trị viên</strong></div>
+    </header>
+
+    <nav class="main-nav">
+        
+        
+        <a class="active" th:href="@{/lab3/dashboard}">Dashboard LAB 3</a>
+    </nav>
+
+    <section class="stats">
+        <article class="card"><span>Tổng sản phẩm</span><strong th:text="${dashboard.productCount}">128</strong><small>Sản phẩm trong hệ thống</small></article>
+        <article class="card"><span>Đơn hàng hôm nay</span><strong th:text="${dashboard.todayOrders}">12</strong><small th:text="${dashboard.todayOrders == 0 ? 'Chưa có đơn hàng' : 'Có đơn hàng mới'}">Có đơn hàng mới</small></article>
+        <article class="card"><span>Doanh thu hôm nay</span><strong th:text="${#numbers.formatDecimal(dashboard.todayRevenue, 0, 'COMMA', 0, 'POINT')} + ' đ'">15.750.000 đ</strong><small th:text="${dashboard.todayRevenue > 10000000 ? 'Doanh thu tốt' : 'Cần cải thiện'}">Doanh thu tốt</small></article>
+        <article class="card"><span>Cập nhật gần nhất</span><strong class="date" th:text="${#temporals.format(dashboard.updatedAt, 'dd/MM/yyyy HH:mm')}">21/11/2026</strong><small>Dữ liệu cập nhật tự động</small></article>
+    </section>
+
+    <section class="panel">
+        <div class="section-heading"><div><small class="eyebrow">DANH MỤC</small><h2>Sản phẩm nổi bật</h2></div><span class="count" th:text="${#lists.size(products)} + ' sản phẩm mẫu'">6 sản phẩm mẫu</span></div>
+        <p class="empty" th:if="${#lists.isEmpty(products)}">Chưa có sản phẩm nổi bật</p>
+        <div th:unless="${#lists.isEmpty(products)}">
+            <article class="product-row" th:each="p, st : ${products}" th:classappend="${p.stock == 0 ? ' out' : ' available'}">
+                <span class="number" th:text="${st.count}">1</span>
+                <img class="product-image" th:src="@{/images/{image}(image=${p.image})}" th:alt="${p.name}">
+                <div class="product-info">
+                    <strong th:text="${p.name}">Tên sản phẩm</strong>
+                    <small><span th:text="${p.code}">SP001</span> · <a th:href="@{/lab3/products(group=${p.groupCode})}" th:text="${p.groupName}">Nhóm</a></small>
+                    <div class="tags">
+                        <span class="tag warning" th:if="${p.stock > 0 and p.stock <= 4}">Sắp hết hàng</span>
+                        <span class="tag premium" th:if="${p.price >= 10000000}">Sản phẩm giá cao</span>
+                        <span class="tag danger" th:if="${p.stock == 0}">Hết hàng</span>
+                        <span class="tag success" th:if="${p.stock > 4}">Còn hàng</span>
+                    </div>
+                </div>
+                <div class="product-right">
+                    <strong th:text="${#numbers.formatDecimal(p.price, 0, 'COMMA', 0, 'POINT')} + ' đ'">Giá</strong>
+                    <small th:text="'Tồn kho: ' + ${p.stock}">Tồn kho</small>
+                    <a th:href="@{/lab3/products/{code}(code=${p.code})}">Chi tiết</a>
+                </div>
+                <hr th:if="${!st.last}">
+            </article>
+        </div>
+    </section>
+
+    <section class="panel">
+        <div class="section-heading"><div><small class="eyebrow">GIAO DỊCH</small><h2>Đơn hàng gần đây</h2></div><span class="count" th:text="${#lists.size(orders)} + ' đơn hàng mẫu'">5 đơn hàng mẫu</span></div>
+        <p class="empty" th:if="${#lists.isEmpty(orders)}">Chưa có đơn hàng gần đây</p>
+        <div class="table-wrap" th:unless="${#lists.isEmpty(orders)}">
+            <table>
+                <thead><tr><th>Mã đơn</th><th>Khách hàng</th><th>Ngày đặt</th><th>Tổng tiền</th><th>Trạng thái</th><th>Thanh toán</th></tr></thead>
+                <tbody>
+                <tr th:each="o : ${orders}">
+                    <td class="code" th:text="${o.code}">DH001</td>
+                    <td th:text="${o.customer}">Khách hàng</td>
+                    <td th:text="${#temporals.format(o.orderDate, 'dd/MM/yyyy HH:mm')}">Ngày đặt</td>
+                    <td th:text="${#numbers.formatDecimal(o.total, 0, 'COMMA', 0, 'POINT')} + ' đ'">Tổng tiền</td>
+                    <td><span class="status" th:switch="${o.status}"><span th:case="'NEW'">Đơn mới</span><span th:case="'CONFIRMED'">Đã xác nhận</span><span th:case="'SHIPPING'">Đang giao</span><span th:case="'DONE'">Hoàn tất</span><span th:case="*">Không xác định</span></span></td>
+                    <td th:text="${o.payment}">COD</td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+    <footer>Poly Store · LAB 3 · Spring Boot MVC &amp; Thymeleaf</footer>
+</main>
+</body>
+</html>

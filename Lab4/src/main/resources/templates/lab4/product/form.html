@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:replace="~{lab4/layout/main :: layout(~{::title}, ~{::section})}">
+
+<head>
+    <title th:text="#{title.product}">Thêm sản phẩm</title>
+</head>
+
+<body>
+    <section>
+        <div class="row">
+            <div class="col-md-7">
+                <h3 class="mb-3" th:text="#{title.product}">Thêm sản phẩm mới</h3>
+
+                <div th:if="${globalError}" class="alert alert-danger" th:text="${globalError}"></div>
+                <div th:if="${globalSuccess}" class="alert alert-success" th:text="${globalSuccess}"></div>
+
+                <form th:action="@{/lab4/product/save}" th:object="${product}" method="post"
+                    enctype="multipart/form-data" class="card p-4 shadow-sm">
+                    <input type="hidden" th:field="*{image}">
+
+                    <div class="mb-3">
+                        <label class="form-label" th:text="#{product.id}">Mã sản phẩm</label>
+                        <input type="text" class="form-control" th:field="*{id}">
+                        <small class="text-danger" th:errors="*{id}"></small>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label" th:text="#{product.name}">Tên sản phẩm</label>
+                        <input type="text" class="form-control" th:field="*{name}">
+                        <small class="text-danger" th:errors="*{name}"></small>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label" th:text="#{product.price}">Giá bán</label>
+                            <input type="number" step="any" class="form-control" th:field="*{price}">
+                            <small class="text-danger" th:errors="*{price}"></small>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label" th:text="#{product.quantity}">Số lượng tồn kho</label>
+                            <input type="number" class="form-control" th:field="*{quantity}">
+                            <small class="text-danger" th:errors="*{quantity}"></small>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label" th:text="#{product.importDate}">Ngày nhập hàng</label>
+                            <input type="date" class="form-control" th:field="*{importDate}">
+                            <small class="text-danger" th:errors="*{importDate}"></small>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label" th:text="#{product.category}">Loại sản phẩm</label>
+                            <select class="form-select" th:field="*{categoryId}">
+                                <option value="" th:text="#{product.category.select}">-- Chọn loại --</option>
+                                <option th:each="c : ${categories}" th:value="${c.key}" th:text="${c.value}"></option>
+                            </select>
+                            <small class="text-danger" th:errors="*{categoryId}"></small>
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label" th:text="#{product.email}">Email người phụ trách</label>
+                        <input type="text" class="form-control" th:field="*{managerEmail}">
+                        <small class="text-danger" th:errors="*{managerEmail}"></small>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label" th:text="#{product.image}">Ảnh sản phẩm</label>
+                        <input type="file" name="imageFile" accept="image/*" class="form-control">
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label" th:text="#{product.description}">Mô tả ngắn</label>
+                        <textarea class="form-control" rows="2" th:field="*{description}"></textarea>
+                        <small class="text-danger" th:errors="*{description}"></small>
+                    </div>
+
+                    <div class="mb-3 form-check">
+                        <input type="checkbox" class="form-check-input" th:field="*{available}" id="availCheck">
+                        <label class="form-check-label" for="availCheck" th:text="#{product.available.yes}">Đang kinh
+                            doanh</label>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary" th:text="#{btn.save}">Lưu sản phẩm</button>
+                </form>
+            </div>
+
+            <div class="col-md-5" th:if="${savedProduct != null}">
+                <h3 class="mb-3" th:text="#{result.title}">Thông tin sản phẩm vừa lưu</h3>
+                <div class="card p-3 shadow-sm">
+                    <img th:src="${isUploaded} ? @{|/uploads/${savedProduct.image}|} : @{|/images/${savedProduct.image}|}"
+                        alt="Product Image" class="img-thumbnail mb-3" style="max-height: 200px; object-fit: contain;">
+                    <p class="text-muted small mb-2">File ảnh: <strong th:text="${savedProduct.image}"></strong></p>
+                    <ul class="list-group list-group-flush">
+                        <li class="list-group-item"><strong th:text="#{product.id}"></strong>: <span
+                                th:text="${savedProduct.id}"></span></li>
+                        <li class="list-group-item"><strong th:text="#{product.name}"></strong>: <span
+                                th:text="${savedProduct.name}"></span></li>
+                        <li class="list-group-item"><strong th:text="#{product.price}"></strong>: <span
+                                th:text="${#numbers.formatDecimal(savedProduct.price, 0, 'COMMA', 0, 'POINT')}"></span>
+                            VNĐ</li>
+                        <li class="list-group-item"><strong th:text="#{product.quantity}"></strong>: <span
+                                th:text="${savedProduct.quantity}"></span></li>
+                        <li class="list-group-item"><strong th:text="#{product.importDate}"></strong>: <span
+                                th:text="${#dates.format(savedProduct.importDate, 'dd/MM/yyyy')}"></span></li>
+                        <li class="list-group-item"><strong th:text="#{product.category}"></strong>: <span
+                                th:text="${categories[savedProduct.categoryId]}"></span></li>
+                        <li class="list-group-item"><strong th:text="#{product.available}"></strong>: <span
+                                th:text="${savedProduct.available ? 'Đang kinh doanh' : 'Ngừng kinh doanh'}"></span>
+                        </li>
+                        <li class="list-group-item"><strong th:text="#{product.email}"></strong>: <span
+                                th:text="${savedProduct.managerEmail}"></span></li>
+                        <li class="list-group-item"><strong th:text="#{product.description}"></strong>: <span
+                                th:text="${savedProduct.description}"></span></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+</body>
+
+</html>
