@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html th:replace="~{layout/main :: layout(~{::title}, ~{::section}, 'home')}"
+      xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title th:text="#{title.home}">Trang chủ</title>
+</head>
+<body>
+<section>
+    <div class="hero-card p-4 p-md-5 mb-4 shadow-sm">
+        <div class="row align-items-center g-3">
+            <div class="col-lg-8">
+                <h1 class="fw-bold mb-2" th:text="#{home.hero.title}">Định hướng đúng lộ trình học tập &amp; nghề nghiệp IT</h1>
+                <p class="mb-3 opacity-90" th:text="#{home.hero.desc}">Kết nối sinh viên với đội ngũ chuyên viên giàu kinh nghiệm.</p>
+                <div class="d-flex flex-wrap gap-2">
+                    <a class="btn btn-light fw-semibold" th:href="@{/consultation/list}" th:text="#{home.hero.btnPackages}">Xem gói tư vấn</a>
+                    <a class="btn btn-outline-light fw-semibold" th:href="@{/booking/form}" th:text="#{home.hero.btnBooking}">Đặt lịch ngay</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row g-3 mb-4">
+        <div class="col-md-4">
+            <div class="card border-0 shadow-sm h-100">
+                <div class="card-body">
+                    <div class="text-muted small" th:text="#{home.stats.packages}">Tổng số gói tư vấn</div>
+                    <div class="fs-2 fw-bold text-primary" th:text="${totalPackages}">6</div>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card border-0 shadow-sm h-100">
+                <div class="card-body">
+                    <div class="text-muted small" th:text="#{home.stats.bookings}">Tổng số lượt đặt lịch</div>
+                    <div class="fs-2 fw-bold text-success" th:text="${totalBookings}">2</div>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card border-0 shadow-sm h-100">
+                <div class="card-body">
+                    <div class="text-muted small" th:text="#{home.stats.consultants}">Chuyên viên tiêu biểu</div>
+                    <div class="fs-2 fw-bold text-dark" th:text="${#lists.size(featuredConsultants)}">3</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h3 class="mb-0" th:text="#{home.featured.packages}">Gói tư vấn nổi bật</h3>
+        <a class="text-decoration-none fw-semibold" th:href="@{/consultation/list}" th:text="#{home.viewAll}">Xem tất cả</a>
+    </div>
+
+    <div class="row g-3 mb-5">
+        <div class="col-md-4" th:each="p : ${featuredPackages}">
+            <div class="card border-0 shadow-sm h-100 pkg-card" th:classappend="${!p.active} ? ' inactive-pkg' : ''">
+                <div class="card-body d-flex flex-column">
+                    <div class="d-flex align-items-center gap-3 mb-3">
+                        <img class="pkg-thumb" th:src="${p.image.startsWith('upload:') ? '/uploads/' + p.image.substring(7) : '/images/' + p.image}" th:alt="${p.name}">
+                        <div>
+                            <span class="badge bg-primary-subtle text-primary mb-1" th:text="${p.categoryName}">Loại</span>
+                            <h6 class="card-title mb-0" th:text="${p.name}">Tên gói</h6>
+                        </div>
+                    </div>
+                    <p class="text-muted small flex-grow-1" th:text="${p.description}">Mô tả</p>
+                    <div class="small text-muted mb-2">
+                        <span th:text="#{consult.consultant}">Chuyên viên</span>:
+                        <strong th:text="${p.consultantName}">Chuyên viên</strong>
+                    </div>
+                    <div class="d-flex justify-content-between align-items-center mb-3">
+                        <span class="fw-bold text-primary"
+                              th:text="${#numbers.formatDecimal(p.price, 0, 'COMMA', 0, 'POINT')} + ' đ'">350,000 đ</span>
+                        <span class="badge"
+                              th:classappend="${p.active ? 'bg-success-subtle text-success' : 'bg-secondary-subtle text-secondary'}"
+                              th:text="${p.active ? #messages.msg('consult.status.active') : #messages.msg('consult.status.inactive')}">Đang mở</span>
+                    </div>
+                    <div class="d-flex gap-2">
+                        <a class="btn btn-sm btn-outline-primary flex-grow-1"
+                           th:href="@{/consultation/detail/{id}(id=${p.id})}"
+                           th:text="#{home.btn.detail}">Chi tiết</a>
+                        <a class="btn btn-sm btn-primary flex-grow-1"
+                           th:if="${p.active}"
+                           th:href="@{/booking/form(packageId=${p.id})}"
+                           th:text="#{home.btn.book}">Đặt lịch</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <h3 class="mb-3" th:text="#{home.featured.consultants}">Chuyên viên tiêu biểu</h3>
+    <div class="row g-3">
+        <div class="col-md-4" th:each="c : ${featuredConsultants}">
+            <div class="card border-0 shadow-sm h-100">
+                <div class="card-body">
+                    <h6 class="fw-bold mb-1" th:text="${c.fullName}">Tên chuyên viên</h6>
+                    <p class="text-muted small mb-2" th:text="${c.specialty}">Chuyên môn</p>
+                    <span class="small text-primary" th:text="${c.email}">email</span>
+                </div>
+            </div>
+        </div>
+    </div>
+<h4 th:text="#{home.newPackages}">Mới nhất</h4><div class="row g-3 mb-4"><div class="col-md-4" th:each="p : ${newPackages}"><div class="card p-3 shadow-sm mb-3"><img class="pkg-thumb me-2" th:src="${p.image.startsWith('upload:') ? '/uploads/' + p.image.substring(7) : '/images/' + p.image}" th:alt="${p.name}"><h5 th:text="${p.name}"></h5><p th:text="${p.description}"></p><strong th:text="|${p.price} đ · ${p.duration} phút|"></strong><div class="mt-2"><a class="btn btn-outline-primary" th:href="@{/consultation/detail/{id}(id=${p.id})}">Chi tiết</a></div></div></div></div><h4 th:text="#{home.popularPackages}">Được đặt nhiều</h4><div class="row g-3 mb-4"><div class="col-md-4" th:each="p : ${popular}"><div class="card p-3 shadow-sm mb-3"><img class="pkg-thumb me-2" th:src="${p.image.startsWith('upload:') ? '/uploads/' + p.image.substring(7) : '/images/' + p.image}" th:alt="${p.name}"><h5 th:text="${p.name}"></h5><p th:text="${p.description}"></p><strong th:text="|${p.price} đ · ${p.duration} phút|"></strong><div class="mt-2"><a class="btn btn-outline-primary" th:href="@{/consultation/detail/{id}(id=${p.id})}">Chi tiết</a></div></div></div></div></section>
+</body>
+</html>

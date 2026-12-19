@@ -1,0 +1,27 @@
+body {
+    background-color: #f5f7fb;
+    color: #1e293b;
+}
+.hero-card {
+    background: linear-gradient(135deg, #1d4ed8 0%, #3b82f6 100%);
+    color: #fff;
+    border-radius: 1rem;
+}
+.pkg-thumb {
+    width: 72px;
+    height: 72px;
+    object-fit: contain;
+    border-radius: 0.75rem;
+    background: #f8fafc;
+    padding: 6px;
+}
+.pkg-card {
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+.pkg-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 0.5rem 1rem rgba(15, 23, 42, 0.08) !important;
+}
+.inactive-pkg {
+    opacity: 0.72;
+}

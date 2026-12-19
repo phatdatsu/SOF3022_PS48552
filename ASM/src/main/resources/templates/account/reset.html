@@ -1,0 +1,8 @@
+<!doctype html>
+<html xmlns:th="http://www.thymeleaf.org" th:replace="~{layout/main :: layout(~{::title}, ~{::section}, '')}">
+<head><title>Đặt lại mật khẩu</title></head><body><section>
+<h2 class="mb-3">Đặt lại mật khẩu</h2>
+<div class="alert alert-success" th:if="${message != null}" th:text="${message}"></div>
+<div class="alert alert-danger" th:if="${error != null}" th:text="${error}"></div>
+<div class="card p-3 shadow-sm mb-3"><form method="post" th:action="@{/account/reset-password}" ><input type="hidden" name="_csrf" th:value="${session.csrf}"><label class="form-label">Mã xác nhận</label><input class="form-control mb-2" type="text" name="token" required><label class="form-label">Mật khẩu mới</label><input class="form-control mb-2" type="password" name="password" required minlength="8"><button class="btn btn-primary">Lưu mật khẩu</button></form></div>
+</section></body></html>
