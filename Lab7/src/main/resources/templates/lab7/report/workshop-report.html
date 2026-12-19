@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+
+<head th:replace="~{lab7/layout :: head}"></head>
+
+<body>
+
+    <nav th:replace="~{lab7/layout :: menu}"></nav>
+
+    <div class="container">
+
+        <h2 class="mb-4">Bài 5 - Báo cáo Workshop</h2>
+
+        <div class="card shadow-sm p-4 mb-4">
+
+            <h5>Tổng doanh thu</h5>
+
+            <h2 class="text-success" th:text="${#numbers.formatDecimal(
+                totalRevenue, 1, 'POINT', 0, 'COMMA') + ' đ'}">
+            </h2>
+
+        </div>
+
+        <div class="table-responsive">
+
+            <table class="table table-bordered table-hover align-middle">
+
+                <thead class="table-dark">
+
+                    <tr>
+                        <th>Mã Workshop</th>
+                        <th>Tiêu đề</th>
+                        <th>Chủ đề</th>
+                        <th>Tổng đăng ký</th>
+                        <th>Đã thanh toán</th>
+                        <th>Chưa thanh toán</th>
+                        <th>Doanh thu</th>
+                    </tr>
+
+                </thead>
+
+                <tbody>
+
+                    <tr th:each="r : ${items}">
+
+                        <td th:text="${r.workshopId}"></td>
+
+                        <td th:text="${r.title}"></td>
+
+                        <td th:text="${r.topic}"></td>
+
+                        <td th:text="${r.totalRegister}"></td>
+
+                        <td th:text="${r.totalPaid}" class="text-success">
+                        </td>
+
+                        <td th:text="${r.totalUnpaid}" class="text-danger">
+                        </td>
+
+                        <td th:text="${#numbers.formatDecimal(
+                    r.revenue, 1, 'POINT', 0, 'COMMA') + ' đ'}">
+                        </td>
+
+                    </tr>
+
+                    <tr th:if="${#lists.isEmpty(items)}">
+                        <td colspan="7" class="text-center">
+                            Không có dữ liệu
+                        </td>
+                    </tr>
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+        <a th:href="@{/lab7/report/paid}" class="btn btn-primary">
+            Báo cáo thanh toán
+        </a>
+
+        <a th:href="@{/lab7/report/top}" class="btn btn-success">
+            Top Workshop
+        </a>
+
+    </div>
+
+</body>
+
+</html>

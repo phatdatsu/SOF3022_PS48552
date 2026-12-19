@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+
+<head th:replace="~{lab7/layout :: head}"></head>
+
+<body>
+
+    <nav th:replace="~{lab7/layout :: menu}"></nav>
+
+    <div class="container">
+
+        <h2 class="mb-4">Bài 6 - Native SQL</h2>
+
+        <div class="table-responsive">
+
+            <table class="table table-bordered table-hover align-middle">
+
+                <thead class="table-dark">
+
+                    <tr>
+                        <th>STT</th>
+                        <th>Mã Workshop</th>
+                        <th>Tiêu đề</th>
+                        <th>Tổng đăng ký</th>
+                    </tr>
+
+                </thead>
+
+                <tbody>
+
+                    <tr th:each="r, status : ${items}">
+
+                        <td th:text="${status.count}"></td>
+
+                        <td th:text="${r[0]}"></td>
+
+                        <td th:text="${r[1]}"></td>
+
+                        <td th:text="${r[2]}"></td>
+
+                    </tr>
+
+                    <tr th:if="${#lists.isEmpty(items)}">
+                        <td colspan="4" class="text-center">
+                            Không có dữ liệu
+                        </td>
+                    </tr>
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+        <a th:href="@{/lab7/workshop(type='named')}" class="btn btn-success">
+            NamedQuery - Active Workshop
+        </a>
+
+        <a th:href="@{/lab7}" class="btn btn-secondary">
+            Trang chủ
+        </a>
+
+    </div>
+
+</body>
+
+</html>

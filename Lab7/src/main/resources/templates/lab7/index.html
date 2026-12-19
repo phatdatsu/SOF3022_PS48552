@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+
+<head th:replace="~{lab7/layout :: head}"></head>
+
+<body>
+
+    <nav th:replace="~{lab7/layout :: menu}"></nav>
+
+    <div class="container">
+
+        <div class="text-center my-5">
+            <h1>LAB 7</h1>
+            <h4>Truy vấn dữ liệu nâng cao với JpaRepository</h4>
+        </div>
+
+        <div class="row g-3">
+
+            <div class="col-md-4">
+                <div class="card shadow-sm p-4 h-100">
+                    <h4>Bài 1</h4>
+                    <p>Derived Query Method</p>
+                    <a th:href="@{/lab7/workshop}" class="btn btn-primary">
+                        Thực hiện
+                    </a>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="card shadow-sm p-4 h-100">
+                    <h4>Bài 2</h4>
+                    <p>JPQL và @Query</p>
+                    <a th:href="@{/lab7/workshop/search}" class="btn btn-primary">
+                        Thực hiện
+                    </a>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="card shadow-sm p-4 h-100">
+                    <h4>Bài 3</h4>
+                    <p>Tìm kiếm Registration</p>
+                    <a th:href="@{/lab7/registration}" class="btn btn-primary">
+                        Thực hiện
+                    </a>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="card shadow-sm p-4 h-100">
+                    <h4>Bài 4</h4>
+                    <p>Tìm kiếm và phân trang</p>
+                    <a th:href="@{/lab7/workshop/page}" class="btn btn-primary">
+                        Thực hiện
+                    </a>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="card shadow-sm p-4 h-100">
+                    <h4>Bài 5</h4>
+                    <p>Báo cáo thống kê</p>
+                    <a th:href="@{/lab7/report/workshop}" class="btn btn-primary">
+                        Thực hiện
+                    </a>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="card shadow-sm p-4 h-100">
+                    <h4>Bài 6</h4>
+                    <p>Native SQL và NamedQuery</p>
+
+                    <a th:href="@{/lab7/report/top}" class="btn btn-primary mb-2">
+                        Native SQL
+                    </a>
+
+                    <a th:href="@{/lab7/workshop(type='named')}" class="btn btn-success">
+                        NamedQuery
+                    </a>
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+
+</body>
+
+</html>

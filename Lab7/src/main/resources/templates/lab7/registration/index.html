@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+
+<head th:replace="~{lab7/layout :: head}"></head>
+
+<body>
+
+    <nav th:replace="~{lab7/layout :: menu}"></nav>
+
+    <div class="container">
+
+        <h2 class="mb-4">Bài 3 - Tìm kiếm Registration</h2>
+
+        <form th:action="@{/lab7/registration}" method="get" class="card shadow-sm p-4 mb-4">
+
+            <div class="row g-3">
+
+                <!-- Tìm theo email -->
+                <div class="col-md-6">
+
+                    <label class="form-label">Email sinh viên</label>
+
+                    <div class="input-group">
+
+                        <input type="text" name="email" th:value="${email}" class="form-control">
+
+                        <button name="type" value="email" class="btn btn-primary">
+                            Tìm
+                        </button>
+
+                    </div>
+
+                </div>
+
+                <!-- Tìm theo tên sinh viên -->
+                <div class="col-md-6">
+
+                    <label class="form-label">Tên sinh viên</label>
+
+                    <div class="input-group">
+
+                        <input type="text" name="keyword" th:value="${keyword}" class="form-control">
+
+                        <button name="type" value="name" class="btn btn-primary">
+                            Tìm
+                        </button>
+
+                    </div>
+
+                </div>
+
+                <!-- Tìm theo trạng thái thanh toán -->
+                <div class="col-md-4">
+
+                    <label class="form-label">Thanh toán</label>
+
+                    <div class="input-group">
+
+                        <select name="paid" class="form-select">
+
+                            <option value="">Tất cả</option>
+
+                            <option value="true" th:selected="${paid == true}">
+                                Đã thanh toán
+                            </option>
+
+                            <option value="false" th:selected="${paid == false}">
+                                Chưa thanh toán
+                            </option>
+
+                        </select>
+
+                        <button name="type" value="paid" class="btn btn-primary">
+                            Tìm
+                        </button>
+
+                    </div>
+
+                </div>
+
+                <!-- Tìm theo Workshop -->
+                <div class="col-md-4">
+
+                    <label class="form-label">Workshop</label>
+
+                    <div class="input-group">
+
+                        <select name="workshopId" class="form-select">
+
+                            <option value="">Tất cả</option>
+
+                            <option th:each="w : ${workshops}" th:value="${w.id}" th:text="${w.title}"
+                                th:selected="${w.id == workshopId}">
+                            </option>
+
+                        </select>
+
+                        <button name="type" value="workshop" class="btn btn-primary">
+                            Tìm
+                        </button>
+
+                    </div>
+
+                </div>
+
+                <!-- Tìm theo ngày đăng ký -->
+                <div class="col-md-4">
+
+                    <label class="form-label">Ngày đăng ký</label>
+
+                    <div class="input-group">
+
+                        <input type="date" name="date" th:value="${date == null
+                               ? '' : #temporals.format(date, 'yyyy-MM-dd')}" class="form-control">
+
+                        <button name="type" value="date" class="btn btn-primary">
+                            Tìm
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- Các nút chức năng -->
+            <div class="mt-4">
+
+                <button name="type" value="search" class="btn btn-success">
+                    Tìm kiếm nâng cao
+                </button>
+
+                <a th:href="@{/lab7/registration}" class="btn btn-secondary">
+                    Làm mới
+                </a>
+
+            </div>
+
+        </form>
+
+        <!-- Tổng số kết quả -->
+        <p>
+            Tổng kết quả:
+            <strong th:text="${#lists.size(items)}"></strong>
+        </p>
+
+        <!-- Hiển thị bảng Registration -->
+        <div th:replace="~{lab7/registration/_table :: table}"></div>
+
+    </div>
+
+</body>
+
+</html>

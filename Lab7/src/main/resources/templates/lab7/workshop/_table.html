@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<body>
+
+    <div th:fragment="table" class="table-responsive">
+
+        <table class="table table-bordered table-hover align-middle">
+
+            <thead class="table-dark">
+                <tr>
+                    <th>ID</th>
+                    <th>Tiêu đề</th>
+                    <th>Chủ đề</th>
+                    <th>Học phí</th>
+                    <th>Ngày tổ chức</th>
+                    <th>Số lượng chỗ</th>
+                    <th>Trạng thái</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                <tr th:each="w : ${items}">
+
+                    <td th:text="${w.id}"></td>
+
+                    <td th:text="${w.title}"></td>
+
+                    <td th:text="${w.topic}"></td>
+
+                    <td th:text="${w.fee == null ? '0 đ' :
+                #numbers.formatDecimal(w.fee, 1, 'POINT', 0, 'COMMA') + ' đ'}">
+                    </td>
+
+                    <td th:text="${w.eventDate == null ? '' :
+                #temporals.format(w.eventDate, 'dd/MM/yyyy')}">
+                    </td>
+
+                    <td th:text="${w.capacity}"></td>
+
+                    <td>
+
+                        <span th:if="${w.active}" class="badge bg-success">
+                            Active
+                        </span>
+
+                        <span th:unless="${w.active}" class="badge bg-secondary">
+                            Inactive
+                        </span>
+
+                    </td>
+
+                </tr>
+
+                <tr th:if="${#lists.isEmpty(items)}">
+
+                    <td colspan="7" class="text-center">
+                        Không tìm thấy dữ liệu
+                    </td>
+
+                </tr>
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</body>
+
+</html>

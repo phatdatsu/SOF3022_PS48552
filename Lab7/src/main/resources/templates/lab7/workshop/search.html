@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+
+<head th:replace="~{lab7/layout :: head}"></head>
+
+<body>
+
+    <nav th:replace="~{lab7/layout :: menu}"></nav>
+
+    <div class="container">
+
+        <h2 class="mb-4">Bài 2 - Tìm kiếm bằng JPQL</h2>
+
+        <form th:action="@{/lab7/workshop/search}" method="get" class="card shadow-sm p-4 mb-4">
+
+            <div class="row g-3">
+
+                <div class="col-md-6">
+
+                    <label class="form-label">Tiêu đề</label>
+
+                    <input type="text" name="keyword" th:value="${keyword}" class="form-control">
+
+                </div>
+
+                <div class="col-md-6">
+
+                    <label class="form-label">Chủ đề</label>
+
+                    <select name="topic" class="form-select">
+
+                        <option value="">Tất cả</option>
+
+                        <option th:each="t : ${topics}" th:value="${t}" th:text="${t}" th:selected="${t == topic}">
+                        </option>
+
+                    </select>
+
+                </div>
+
+                <div class="col-md-4">
+
+                    <label class="form-label">Học phí thấp nhất</label>
+
+                    <input type="number" name="minFee" min="0" th:value="${minFee}" class="form-control">
+
+                </div>
+
+                <div class="col-md-4">
+
+                    <label class="form-label">Học phí cao nhất</label>
+
+                    <input type="number" name="maxFee" min="0" th:value="${maxFee}" class="form-control">
+
+                </div>
+
+                <div class="col-md-4">
+
+                    <label class="form-label">Trạng thái</label>
+
+                    <select name="active" class="form-select">
+
+                        <option value="">Tất cả</option>
+
+                        <option value="true" th:selected="${active == true}">
+                            Active
+                        </option>
+
+                        <option value="false" th:selected="${active == false}">
+                            Inactive
+                        </option>
+
+                    </select>
+
+                </div>
+
+            </div>
+
+            <div class="mt-4">
+
+                <button class="btn btn-primary">Tìm kiếm</button>
+
+                <a th:href="@{/lab7/workshop/search}" class="btn btn-secondary">
+                    Làm mới
+                </a>
+
+            </div>
+
+        </form>
+
+        <div th:if="${error != null}" th:text="${error}" class="alert alert-danger">
+        </div>
+
+        <p>
+            Tổng kết quả:
+            <strong th:text="${#lists.size(items)}"></strong>
+        </p>
+
+        <div th:replace="~{lab7/workshop/_table :: table}"></div>
+
+    </div>
+
+</body>
+
+</html>

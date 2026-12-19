@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+
+<head th:replace="~{lab7/layout :: head}"></head>
+
+<body>
+
+    <nav th:replace="~{lab7/layout :: menu}"></nav>
+
+    <div class="container">
+
+        <h2 class="mb-4">Báo cáo thanh toán</h2>
+
+        <div class="row g-3 mb-4">
+
+            <div class="col-md-4">
+
+                <div class="card shadow-sm p-4">
+
+                    <h5>Đã thanh toán</h5>
+
+                    <h2 class="text-success" th:text="${totalPaid}">
+                    </h2>
+
+                </div>
+
+            </div>
+
+            <div class="col-md-4">
+
+                <div class="card shadow-sm p-4">
+
+                    <h5>Chưa thanh toán</h5>
+
+                    <h2 class="text-danger" th:text="${totalUnpaid}">
+                    </h2>
+
+                </div>
+
+            </div>
+
+            <div class="col-md-4">
+
+                <div class="card shadow-sm p-4">
+
+                    <h5>Tổng doanh thu</h5>
+
+                    <h2 class="text-primary" th:text="${#numbers.formatDecimal(
+                        totalRevenue, 1, 'POINT', 0, 'COMMA') + ' đ'}">
+                    </h2>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="table-responsive">
+
+            <table class="table table-bordered table-hover align-middle">
+
+                <thead class="table-dark">
+
+                    <tr>
+                        <th>Workshop</th>
+                        <th>Đã thanh toán</th>
+                        <th>Chưa thanh toán</th>
+                        <th>Tỷ lệ thanh toán</th>
+                        <th>Doanh thu</th>
+                    </tr>
+
+                </thead>
+
+                <tbody>
+
+                    <tr th:each="r : ${items}">
+
+                        <td th:text="${r.title}"></td>
+
+                        <td th:text="${r.totalPaid}"></td>
+
+                        <td th:text="${r.totalUnpaid}"></td>
+
+                        <td th:with="percent=${r.totalRegister == 0
+                    ? 0 : r.totalPaid * 100.0 / r.totalRegister}">
+
+                            <div class="progress" style="height: 22px">
+
+                                <div class="progress-bar bg-success" th:style="|width: ${percent}%|" th:text="${#numbers.formatDecimal(
+                                 percent, 1, 0) + '%'}">
+                                </div>
+
+                            </div>
+
+                        </td>
+
+                        <td th:text="${#numbers.formatDecimal(
+                    r.revenue, 1, 'POINT', 0, 'COMMA') + ' đ'}">
+                        </td>
+
+                    </tr>
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+        <a th:href="@{/lab7/report/workshop}" class="btn btn-secondary">
+            Quay lại
+        </a>
+
+    </div>
+
+</body>
+
+</html>

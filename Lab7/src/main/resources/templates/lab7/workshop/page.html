@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+
+<head th:replace="~{lab7/layout :: head}"></head>
+
+<body>
+
+    <nav th:replace="~{lab7/layout :: menu}"></nav>
+
+    <div class="container">
+
+        <h2 class="mb-4">Bài 4 - Tìm kiếm và phân trang</h2>
+
+        <form th:action="@{/lab7/workshop/page}" method="get" class="card shadow-sm p-4 mb-4">
+
+            <input type="hidden" name="p" value="0">
+
+            <div class="row g-3">
+
+                <div class="col-md-6">
+
+                    <label class="form-label">Từ khóa</label>
+
+                    <input type="text" name="keyword" th:value="${keyword}" class="form-control">
+
+                </div>
+
+                <div class="col-md-3">
+
+                    <label class="form-label">Sắp xếp theo</label>
+
+                    <select name="sortBy" class="form-select">
+
+                        <option value="eventDate" th:selected="${sortBy == 'eventDate'}">
+                            Ngày tổ chức
+                        </option>
+
+                        <option value="fee" th:selected="${sortBy == 'fee'}">
+                            Học phí
+                        </option>
+
+                    </select>
+
+                </div>
+
+                <div class="col-md-3">
+
+                    <label class="form-label">Thứ tự</label>
+
+                    <select name="direction" class="form-select">
+
+                        <option value="asc" th:selected="${direction == 'asc'}">
+                            Tăng dần
+                        </option>
+
+                        <option value="desc" th:selected="${direction == 'desc'}">
+                            Giảm dần
+                        </option>
+
+                    </select>
+
+                </div>
+
+            </div>
+
+            <div class="mt-3">
+
+                <button class="btn btn-primary">Tìm kiếm</button>
+
+                <a th:href="@{/lab7/workshop/page}" class="btn btn-secondary">
+                    Làm mới
+                </a>
+
+            </div>
+
+        </form>
+
+        <div class="alert alert-info">
+
+            Trang
+
+            <strong th:text="${page.totalPages == 0
+            ? 0 : page.number + 1}">
+            </strong>
+
+            /
+
+            <strong th:text="${page.totalPages}"></strong>
+
+            | Tổng kết quả:
+
+            <strong th:text="${page.totalElements}"></strong>
+
+        </div>
+
+        <div th:replace="~{lab7/workshop/_table :: table}"></div>
+
+        <nav th:if="${page.totalPages > 0}">
+
+            <ul class="pagination justify-content-center">
+
+                <li class="page-item" th:classappend="${page.first ? 'disabled' : ''}">
+
+                    <a class="page-link" th:href="@{/lab7/workshop/page(
+                       p=0,
+                       keyword=${keyword},
+                       sortBy=${sortBy},
+                       direction=${direction})}">
+                        Đầu
+                    </a>
+
+                </li>
+
+                <li class="page-item" th:classappend="${page.first ? 'disabled' : ''}">
+
+                    <a class="page-link" th:href="@{/lab7/workshop/page(
+                       p=${page.number - 1},
+                       keyword=${keyword},
+                       sortBy=${sortBy},
+                       direction=${direction})}">
+                        Trước
+                    </a>
+
+                </li>
+
+                <li class="page-item" th:each="i : ${#numbers.sequence(
+                    0, page.totalPages - 1)}" th:classappend="${i == page.number ? 'active' : ''}">
+
+                    <a class="page-link" th:text="${i + 1}" th:href="@{/lab7/workshop/page(
+                       p=${i},
+                       keyword=${keyword},
+                       sortBy=${sortBy},
+                       direction=${direction})}">
+                    </a>
+
+                </li>
+
+                <li class="page-item" th:classappend="${page.last ? 'disabled' : ''}">
+
+                    <a class="page-link" th:href="@{/lab7/workshop/page(
+                       p=${page.number + 1},
+                       keyword=${keyword},
+                       sortBy=${sortBy},
+                       direction=${direction})}">
+                        Sau
+                    </a>
+
+                </li>
+
+                <li class="page-item" th:classappend="${page.last ? 'disabled' : ''}">
+
+                    <a class="page-link" th:href="@{/lab7/workshop/page(
+                       p=${page.totalPages - 1},
+                       keyword=${keyword},
+                       sortBy=${sortBy},
+                       direction=${direction})}">
+                        Cuối
+                    </a>
+
+                </li>
+
+            </ul>
+
+        </nav>
+
+    </div>
+
+</body>
+
+</html>
