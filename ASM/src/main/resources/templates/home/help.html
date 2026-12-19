@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html th:replace="~{layout/main :: layout(~{::title}, ~{::section}, 'help')}"
+      xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title th:text="#{title.help}">Trợ giúp</title>
+</head>
+<body>
+<section>
+    <div class="card border-0 shadow-sm p-4">
+        <h2 class="mb-3" th:text="#{menu.help}">Trợ giúp</h2>
+        <div class="accordion" id="helpAccordion">
+            <div class="accordion-item">
+                <h2 class="accordion-header">
+                    <button class="accordion-button" type="button">1. Cách tìm và xem chi tiết gói tư vấn</button>
+                </h2>
+                <div class="accordion-body">
+                    Truy cập mục <strong>Gói tư vấn</strong> (<code>/consultation/list</code>), lọc theo loại, tìm theo từ khóa hoặc lọc theo khoảng giá.
+                </div>
+            </div>
+            <div class="accordion-item">
+                <h2 class="accordion-header">
+                    <button class="accordion-button" type="button">2. Cách đặt lịch hẹn trực tuyến</button>
+                </h2>
+                <div class="accordion-body">
+                    Mở <strong>Đặt lịch</strong> (<code>/booking/form</code>), điền thông tin cá nhân, chọn gói tư vấn, chuyên viên, ngày mong muốn (từ hôm nay trở đi), khung giờ và đính kèm CV nếu có.
+                </div>
+            </div>
+            <div class="accordion-item">
+                <h2 class="accordion-header">
+                    <button class="accordion-button" type="button">3. Chuyển đổi ngôn ngữ Tiếng Việt / Tiếng Anh</button>
+                </h2>
+                <div class="accordion-body">
+                    Sử dụng nút <strong>VI / EN</strong> ở góc phải phần Header để chuyển đổi giao diện và thông báo validation.
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+</body>
+</html>

@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+
+<head th:replace="~{lab8/layout :: head}"></head>
+
+<body class="bg-light">
+
+    <nav th:replace="~{lab8/layout :: menu}"></nav>
+
+    <div class="container">
+
+        <h2 class="mb-4">Đăng ký Workshop</h2>
+
+        <div th:if="${message != null}" th:text="${message}" class="alert alert-success">
+        </div>
+
+        <div th:if="${error != null}" th:text="${error}" class="alert alert-danger">
+        </div>
+
+        <div class="card shadow-sm mb-4">
+
+            <div class="card-body p-4">
+
+                <form th:action="@{/lab8/workshop/register}" method="post">
+
+                    <div class="row g-3">
+
+                        <div class="col-md-6">
+
+                            <label class="form-label">
+                                Họ tên sinh viên
+                            </label>
+
+                            <input type="text" name="studentName" class="form-control" required>
+
+                        </div>
+
+                        <div class="col-md-6">
+
+                            <label class="form-label">
+                                Email
+                            </label>
+
+                            <input type="email" name="email" class="form-control" required>
+
+                        </div>
+
+                        <div class="col-md-6">
+
+                            <label class="form-label">
+                                Số điện thoại
+                            </label>
+
+                            <input type="tel" name="phone" class="form-control" required>
+
+                        </div>
+
+                        <div class="col-md-6">
+
+                            <label class="form-label">
+                                Workshop
+                            </label>
+
+                            <select name="workshopId" class="form-select" required>
+
+                                <option value="">
+                                    -- Chọn Workshop --
+                                </option>
+
+                                <option th:each="w : ${workshops}" th:value="${w.id}" th:text="${w.title}">
+                                </option>
+
+                            </select>
+
+                        </div>
+
+                    </div>
+
+                    <button class="btn btn-primary mt-4">
+                        Đăng ký và gửi email nền
+                    </button>
+
+                </form>
+
+            </div>
+
+        </div>
+
+        <h4>Danh sách Workshop</h4>
+
+        <div class="table-responsive">
+
+            <table class="table table-bordered bg-white">
+
+                <thead class="table-dark">
+
+                    <tr>
+                        <th>ID</th>
+                        <th>Tiêu đề</th>
+                        <th>Chủ đề</th>
+                        <th>Học phí</th>
+                        <th>Ngày tổ chức</th>
+                        <th>Sức chứa</th>
+                    </tr>
+
+                </thead>
+
+                <tbody>
+
+                    <tr th:each="w : ${workshops}">
+
+                        <td th:text="${w.id}"></td>
+
+                        <td th:text="${w.title}"></td>
+
+                        <td th:text="${w.topic}"></td>
+
+                        <td th:text="${w.fee}"></td>
+
+                        <td th:text="${w.eventDate}"></td>
+
+                        <td th:text="${w.capacity}"></td>
+
+                    </tr>
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+</body>
+
+</html>

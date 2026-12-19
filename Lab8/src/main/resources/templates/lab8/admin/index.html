@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+
+<head th:replace="~{lab8/layout :: head}"></head>
+
+<body class="bg-light">
+
+    <nav th:replace="~{lab8/layout :: menu}"></nav>
+
+    <div class="container">
+
+        <h2>ADMIN DASHBOARD</h2>
+
+        <div class="alert alert-success">
+
+            Bạn đã truy cập trang ADMIN thành công.
+
+        </div>
+
+        <div class="row g-3 mb-4">
+
+            <div class="col-md-4">
+
+                <div class="card bg-primary text-white">
+
+                    <div class="card-body">
+
+                        <h5>Tài khoản</h5>
+
+                        <h2 th:text="${totalAccounts}"></h2>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="col-md-4">
+
+                <div class="card bg-success text-white">
+
+                    <div class="card-body">
+
+                        <h5>Workshop</h5>
+
+                        <h2 th:text="${totalWorkshops}"></h2>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="col-md-4">
+
+                <div class="card bg-warning">
+
+                    <div class="card-body">
+
+                        <h5>Đăng ký</h5>
+
+                        <h2 th:text="${totalRegistrations}"></h2>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <h4>Danh sách tài khoản</h4>
+
+        <table class="table table-bordered bg-white">
+
+            <thead class="table-dark">
+
+                <tr>
+                    <th>ID</th>
+                    <th>Username</th>
+                    <th>Fullname</th>
+                    <th>Role</th>
+                </tr>
+
+            </thead>
+
+            <tbody>
+
+                <tr th:each="a : ${accounts}">
+
+                    <td th:text="${a.id}"></td>
+
+                    <td th:text="${a.username}"></td>
+
+                    <td th:text="${a.fullname}"></td>
+
+                    <td th:text="${a.role}"></td>
+
+                </tr>
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</body>
+
+</html>

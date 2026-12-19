@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+
+<head th:replace="~{lab8/layout :: head}"></head>
+
+<body class="bg-light">
+
+    <nav th:replace="~{lab8/layout :: menu}"></nav>
+
+    <div class="container">
+
+        <div class="card shadow mx-auto" style="max-width: 450px;">
+
+            <div class="card-body p-4">
+
+                <h3 class="text-center mb-4">
+                    ĐĂNG NHẬP
+                </h3>
+
+                <div th:if="${error != null}" th:text="${error}" class="alert alert-danger">
+                </div>
+
+                <form th:action="@{/lab8/auth/login}" method="post">
+
+                    <div class="mb-3">
+
+                        <label class="form-label">
+                            Username
+                        </label>
+
+                        <input type="text" name="username" class="form-control" required>
+
+                    </div>
+
+                    <div class="mb-3">
+
+                        <label class="form-label">
+                            Password
+                        </label>
+
+                        <input type="password" name="password" class="form-control" required>
+
+                    </div>
+
+                    <button class="btn btn-primary w-100">
+                        Đăng nhập
+                    </button>
+
+                </form>
+
+                <hr>
+
+                <h6>Tài khoản kiểm thử</h6>
+
+                <table class="table table-bordered">
+
+                    <thead>
+                        <tr>
+                            <th>Username</th>
+                            <th>Password</th>
+                            <th>Role</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        <tr>
+                            <td>admin</td>
+                            <td>123456</td>
+                            <td>ADMIN</td>
+                        </tr>
+
+                        <tr>
+                            <td>staff</td>
+                            <td>123456</td>
+                            <td>STAFF</td>
+                        </tr>
+
+                        <tr>
+                            <td>user</td>
+                            <td>123456</td>
+                            <td>USER</td>
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</body>
+
+</html>

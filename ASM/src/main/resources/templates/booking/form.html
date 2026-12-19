@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html th:replace="~{layout/main :: layout(~{::title}, ~{::section}, 'booking-form')}"
+      xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title th:text="#{title.booking.form}">Đặt lịch tư vấn</title>
+</head>
+<body>
+<section>
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            <div class="card border-0 shadow-sm p-4">
+                <h2 class="mb-1" th:text="#{booking.form.title}">Đặt lịch tư vấn trực tuyến</h2>
+                <p class="text-muted mb-4" th:text="#{booking.form.subtitle}">Điền thông tin đặt lịch bên dưới.</p>
+
+                <form th:action="@{/booking/save}"
+                      th:object="${booking}"
+                      method="post"
+                      enctype="multipart/form-data"
+                      novalidate>
+                    <input type="hidden" name="_csrf" th:value="${session.csrf}">
+                    <p class="alert alert-danger" th:if="${error != null}" th:text="${error}"></p>
+
+                    <div class="alert alert-danger" th:if="${#fields.hasAnyErrors()}" th:text="#{booking.error.summary}">
+                        Vui lòng kiểm tra lại các thông tin nhập liệu bên dưới.
+                    </div>
+
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <label class="form-label fw-semibold" for="fullName">
+                                <span th:text="#{booking.fullName}">Họ và tên</span> <span class="text-danger">*</span>
+                            </label>
+                            <input id="fullName" type="text" class="form-control" th:field="*{fullName}"
+                                   th:classappend="${#fields.hasErrors('fullName')} ? 'is-invalid' : ''">
+                            <div class="invalid-feedback d-block" th:if="${#fields.hasErrors('fullName')}" th:errors="*{fullName}"></div>
+                        </div>
+
+                        <div class="col-md-6">
+                            <label class="form-label fw-semibold" for="email">
+                                <span th:text="#{booking.email}">Email</span> <span class="text-danger">*</span>
+                            </label>
+                            <input id="email" type="email" class="form-control" th:field="*{email}"
+                                   th:classappend="${#fields.hasErrors('email')} ? 'is-invalid' : ''">
+                            <div class="invalid-feedback d-block" th:if="${#fields.hasErrors('email')}" th:errors="*{email}"></div>
+                        </div>
+
+                        <div class="col-md-6">
+                            <label class="form-label fw-semibold" for="phone">
+                                <span th:text="#{booking.phone}">Số điện thoại</span> <span class="text-danger">*</span>
+                            </label>
+                            <input id="phone" type="text" class="form-control" th:field="*{phone}"
+                                   th:classappend="${#fields.hasErrors('phone')} ? 'is-invalid' : ''">
+                            <div class="invalid-feedback d-block" th:if="${#fields.hasErrors('phone')}" th:errors="*{phone}"></div>
+                        </div>
+
+                        <div class="col-md-6">
+                            <label class="form-label fw-semibold" for="consultationPackageId">
+                                <span th:text="#{booking.package}">Gói tư vấn</span> <span class="text-danger">*</span>
+                            </label>
+                            <select id="consultationPackageId" class="form-select" th:field="*{consultationPackageId}"
+                                    th:classappend="${#fields.hasErrors('consultationPackageId')} ? 'is-invalid' : ''">
+                                <option value="" th:text="#{booking.package.select}">-- Chọn gói tư vấn --</option>
+                                <option th:each="p : ${packages}" th:value="${p.id}"
+                                        th:text="${p.name} + ' (' + ${#numbers.formatDecimal(p.price, 0, 'COMMA', 0, 'POINT')} + ' đ)'"></option>
+                            </select>
+                            <div class="invalid-feedback d-block" th:if="${#fields.hasErrors('consultationPackageId')}" th:errors="*{consultationPackageId}"></div>
+                        </div>
+
+                        <div class="col-md-4">
+                            <label class="form-label fw-semibold" for="consultantId">
+                                <span th:text="#{booking.consultant}">Chuyên viên</span> <span class="text-danger">*</span>
+                            </label>
+                            <select id="consultantId" class="form-select" th:field="*{consultantId}"
+                                    th:classappend="${#fields.hasErrors('consultantId')} ? 'is-invalid' : ''">
+                                <option value="" th:text="#{booking.consultant.select}">-- Chọn chuyên viên --</option>
+                                <option th:each="c : ${consultants}" th:value="${c.id}" th:text="${c.fullName}"></option>
+                            </select>
+                            <div class="invalid-feedback d-block" th:if="${#fields.hasErrors('consultantId')}" th:errors="*{consultantId}"></div>
+                        </div>
+
+                        <div class="col-md-4">
+                            <label class="form-label fw-semibold" for="preferredDate">
+                                <span th:text="#{booking.date}">Ngày mong muốn</span> <span class="text-danger">*</span>
+                            </label>
+                            <input id="preferredDate" type="date" class="form-control" th:field="*{preferredDate}"
+                                   th:classappend="${#fields.hasErrors('preferredDate')} ? 'is-invalid' : ''">
+                            <div class="invalid-feedback d-block" th:if="${#fields.hasErrors('preferredDate')}" th:errors="*{preferredDate}"></div>
+                        </div>
+
+                        <div class="col-md-4">
+                            <label class="form-label fw-semibold" for="preferredTime">
+                                <span th:text="#{booking.time}">Khung giờ</span> <span class="text-danger">*</span>
+                            </label>
+                            <select id="preferredTime" class="form-select" th:field="*{preferredTime}"
+                                    th:classappend="${#fields.hasErrors('preferredTime')} ? 'is-invalid' : ''">
+                                <option value="" th:text="#{booking.time.select}">-- Chọn khung giờ --</option>
+                                <option th:each="slot : ${timeSlots}" th:value="${slot}" th:text="${slot}"></option>
+                            </select>
+                            <div class="invalid-feedback d-block" th:if="${#fields.hasErrors('preferredTime')}" th:errors="*{preferredTime}"></div>
+                        </div>
+
+                        <div class="col-12">
+                            <label class="form-label fw-semibold" for="attachmentFile" th:text="#{booking.attachment}">
+                                Tài liệu / CV minh chứng
+                            </label>
+                            (PDF, 5 MB) <input id="attachmentFile" name="attachmentFile" accept=".pdf,application/pdf" type="file" class="form-control">
+                        </div>
+
+                        <div class="col-12">
+                            <label class="form-label fw-semibold" for="note" th:text="#{booking.note}">Ghi chú thêm</label>
+                            <textarea id="note" rows="3" class="form-control" th:field="*{note}"
+                                      th:classappend="${#fields.hasErrors('note')} ? 'is-invalid' : ''"></textarea>
+                            <div class="invalid-feedback d-block" th:if="${#fields.hasErrors('note')}" th:errors="*{note}"></div>
+                        </div>
+                    </div>
+
+                    <div class="mt-4 d-flex gap-2">
+                        <button type="submit" class="btn btn-primary" th:text="#{booking.btn.submit}">Xác nhận đặt lịch</button>
+                        <a class="btn btn-outline-secondary" th:href="@{/booking/form}" th:text="#{booking.btn.reset}">Nhập lại</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</section>
+</body>
+</html>

@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+
+<head th:replace="~{lab8/layout :: head}"></head>
+
+<body class="bg-light">
+
+    <nav th:replace="~{lab8/layout :: menu}"></nav>
+
+    <div class="container text-center py-5">
+
+        <h1 class="display-1 text-danger">
+            403
+        </h1>
+
+        <h2>ACCESS DENIED</h2>
+
+        <p class="text-secondary">
+            Bạn không có quyền truy cập trang này.
+        </p>
+
+        <p>
+            Quyền hiện tại:
+
+            <strong th:text="${session.lab8Role}">
+            </strong>
+        </p>
+
+        <a th:href="@{/lab8}" class="btn btn-primary">
+            Về trang chủ
+        </a>
+
+        <form th:action="@{/lab8/auth/logout}" method="post" class="d-inline">
+
+            <button class="btn btn-secondary">
+                Đổi tài khoản
+            </button>
+
+        </form>
+
+    </div>
+
+</body>
+
+</html>

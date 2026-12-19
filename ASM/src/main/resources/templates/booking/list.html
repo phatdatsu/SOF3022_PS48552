@@ -1,0 +1,8 @@
+<!doctype html>
+<html xmlns:th="http://www.thymeleaf.org" th:replace="~{layout/main :: layout(~{::title}, ~{::section}, '')}">
+<head><title>Danh sách lịch đặt</title></head><body><section>
+<h2 class="mb-3">Danh sách lịch đặt</h2>
+<div class="alert alert-success" th:if="${message != null}" th:text="${message}"></div>
+<div class="alert alert-danger" th:if="${error != null}" th:text="${error}"></div>
+<form method="get" th:action="@{/booking/list}" class="d-flex gap-2 flex-wrap mb-3"><select name="status" class="form-select mb-2"><option value="">Mọi trạng thái</option><option value="NEW">NEW</option><option value="CONFIRMED">CONFIRMED</option><option value="DONE">DONE</option><option value="CANCELLED">CANCELLED</option></select><label class="form-label">Ngày đặt</label><input class="form-control mb-2" type="date" name="date" ><select name="consultantId" class="form-select mb-2"><option value="">Mọi chuyên viên</option><option th:each="c : ${consultants}" th:value="${c.id}" th:text="${c.fullName}"></option></select><button class="btn btn-primary">Lọc</button></form><div class="table-responsive"><table class="table table-striped table-bordered bg-white"><thead><tr><th>ID</th><th>Người đặt</th><th>Ngày</th><th>Trạng thái</th><th>Chi tiết</th></tr></thead><tbody><tr th:each="b : ${bookings}"><td th:text="${b.id}"></td><td th:text="${b.account.username}"></td><td th:text="${b.bookingDate}"></td><td th:text="${b.status}"></td><td><a class="btn btn-outline-primary" th:href="@{/booking/detail/{id}(id=${b.id})}">Xem</a></td></tr></tbody></table></div>
+</section></body></html>

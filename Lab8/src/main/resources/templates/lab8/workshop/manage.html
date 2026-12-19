@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+
+<head th:replace="~{lab8/layout :: head}"></head>
+
+<body class="bg-light">
+
+    <nav th:replace="~{lab8/layout :: menu}"></nav>
+
+    <div class="container">
+
+        <h2>QUẢN LÝ WORKSHOP</h2>
+
+        <div class="alert alert-success">
+
+            Bạn đã truy cập thành công với quyền
+
+            <strong th:text="${session.lab8Role}"></strong>
+
+        </div>
+
+        <h4>Danh sách sinh viên đăng ký</h4>
+
+        <div class="table-responsive">
+
+            <table class="table table-bordered bg-white">
+
+                <thead class="table-dark">
+
+                    <tr>
+                        <th>ID</th>
+                        <th>Sinh viên</th>
+                        <th>Email</th>
+                        <th>Điện thoại</th>
+                        <th>Workshop</th>
+                        <th>Ngày đăng ký</th>
+                        <th>Thanh toán</th>
+                    </tr>
+
+                </thead>
+
+                <tbody>
+
+                    <tr th:each="r : ${registrations}">
+
+                        <td th:text="${r.id}"></td>
+
+                        <td th:text="${r.studentName}"></td>
+
+                        <td th:text="${r.email}"></td>
+
+                        <td th:text="${r.phone}"></td>
+
+                        <td th:text="${r.workshop.title}"></td>
+
+                        <td th:text="${r.registeredDate}"></td>
+
+                        <td>
+
+                            <span th:if="${r.paid == true}" class="badge bg-success">
+                                Đã thanh toán
+                            </span>
+
+                            <span th:unless="${r.paid == true}" class="badge bg-danger">
+                                Chưa thanh toán
+                            </span>
+
+                        </td>
+
+                    </tr>
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+</body>
+
+</html>

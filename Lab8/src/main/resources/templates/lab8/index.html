@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+
+<head th:replace="~{lab8/layout :: head}"></head>
+
+<body class="bg-light">
+
+    <nav th:replace="~{lab8/layout :: menu}"></nav>
+
+    <div class="container">
+
+        <div class="p-5 bg-dark text-white rounded mb-4">
+
+            <h1>LAB 8</h1>
+
+            <p class="lead mb-0">
+                Scheduled Task, gửi email nền và Interceptor
+            </p>
+
+        </div>
+
+        <div class="row g-3">
+
+            <div class="col-md-4">
+
+                <div class="card shadow-sm h-100">
+
+                    <div class="card-body">
+
+                        <h4>Bài 1</h4>
+
+                        <h5>Scheduled Task</h5>
+
+                        <p>
+                            Kiểm tra hệ thống định kỳ.
+                            Xem kết quả trong Terminal.
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="col-md-4">
+
+                <div class="card shadow-sm h-100">
+
+                    <div class="card-body">
+
+                        <h4>Bài 2</h4>
+
+                        <h5>MailService</h5>
+
+                        <p>Gửi email xác nhận đăng ký.</p>
+
+                        <a th:href="@{/lab8/mail/index}" class="btn btn-primary">
+                            Gửi email
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="col-md-4">
+
+                <div class="card shadow-sm h-100">
+
+                    <div class="card-body">
+
+                        <h4>Bài 3</h4>
+
+                        <h5>Email Queue</h5>
+
+                        <p>Gửi email nền bằng hàng đợi.</p>
+
+                        <a th:href="@{/lab8/mail/index}" class="btn btn-success">
+                            Email Queue
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="col-md-4">
+
+                <div class="card shadow-sm h-100">
+
+                    <div class="card-body">
+
+                        <h4>Bài 4</h4>
+
+                        <h5>LogInterceptor</h5>
+
+                        <p>
+                            Truy cập các trang và xem log
+                            request trong Terminal.
+                        </p>
+
+                        <a th:href="@{/lab8/workshop/index}" class="btn btn-primary">
+                            Kiểm tra
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="col-md-4">
+
+                <div class="card shadow-sm h-100">
+
+                    <div class="card-body">
+
+                        <h4>Bài 5</h4>
+
+                        <h5>AuthInterceptor</h5>
+
+                        <p>Đăng nhập và phân quyền.</p>
+
+                        <a th:href="@{/lab8/auth/login}" class="btn btn-warning">
+                            Đăng nhập
+                        </a>
+
+                        <a th:href="@{/lab8/admin/index}" class="btn btn-danger">
+                            Admin
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="col-md-4">
+
+                <div class="card shadow-sm h-100">
+
+                    <div class="card-body">
+
+                        <h4>Workshop</h4>
+
+                        <p>
+                            Đăng ký Workshop và tự động
+                            đưa email vào hàng đợi.
+                        </p>
+
+                        <a th:href="@{/lab8/workshop/index}" class="btn btn-dark">
+                            Đăng ký Workshop
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</body>
+
+</html>
