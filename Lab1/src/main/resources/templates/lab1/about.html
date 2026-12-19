@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Giới thiệu - Product Portal</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+
+<body>
+    <main class="container">
+        <header class="topbar">
+            <div>
+                <small class="eyebrow">PRODUCT PORTAL</small>
+                <h1 th:text="${appName}">Product Portal</h1>
+                <p th:text="${message}">Giới thiệu</p>
+            </div>
+            <div class="admin" th:text="${semester}">Summer 2026</div>
+        </header>
+        <nav class="main-nav">
+            <a th:href="@{/home/index}">Trang chủ</a>
+            <a class="active" th:href="@{/home/about}">Giới thiệu</a>
+            <a th:href="@{/home/help}">Trợ giúp</a>
+        </nav>
+        <section class="panel">
+            <h2>Giới thiệu hệ thống</h2>
+            <p>Product Portal là hệ thống quản lý sản phẩm được xây dựng bằng Spring Boot MVC và Thymeleaf.</p>
+            <p>Môn học: <strong th:text="${subject}"></strong></p>
+            <a th:href="@{/home/index}">← Quay lại trang chủ</a>
+        </section>
+    </main>
+</body>
+
+</html>

@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Product Portal - Trang chủ</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+
+<body>
+    <main class="container">
+        <header class="topbar">
+            <div><small class="eyebrow">SOF3022 · SPRING BOOT MVC</small>
+                <h1 th:text="${appName}">Product Portal</h1>
+                <p th:text="${message}">Chào mừng</p>
+            </div>
+            <div class="admin">Học kỳ: <strong th:text="${semester}">Summer 2026</strong></div>
+        </header>
+        <nav class="main-nav">
+            <a class="active" th:href="@{/home/index}">Trang chủ</a>
+            <a th:href="@{/home/about}">Giới thiệu</a><a th:href="@{/home/help}">Trợ giúp</a>
+            
+            
+        </nav>
+        <section class="panel">
+            <small class="eyebrow">BÀI 3 - LAB 1</small>
+            <h2>Hệ thống quản lý sản phẩm</h2>
+            <p>Môn học: <strong th:text="${subject}">SOF3022 - Spring Boot MVC</strong></p>
+            <p>Trang này minh họa cách Controller truyền dữ liệu qua Model để Thymeleaf hiển thị trên View.</p>
+            <div class="action-links"><a class="action" th:href="@{/home/about}">Xem giới thiệu</a>
+                <a class="action secondary" th:href="@{/home/help}">Mở trợ giúp</a>
+                
+            </div>
+        </section>
+        <footer>Product Portal · LAB 1</footer>
+    </main>
+</body>
+
+</html>

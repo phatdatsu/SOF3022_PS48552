@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Trợ giúp - Product Portal</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+
+<body>
+    <main class="container">
+        <header class="topbar">
+            <div><small class="eyebrow">PRODUCT PORTAL</small>
+                <h1 th:text="${appName}">Product Portal</h1>
+                <p th:text="${message}">Trợ giúp</p>
+            </div>
+            <div class="admin" th:text="${semester}">Summer 2026</div>
+        </header>
+        <nav class="main-nav">
+            <a th:href="@{/home/index}">Trang chủ</a>
+            <a th:href="@{/home/about}">Giới thiệu</a>
+            <a class="active" th:href="@{/home/help}">Trợ giúp</a>
+        </nav>
+        <section class="panel">
+            <h2>Trang trợ giúp</h2>
+            <p>Nếu gặp vấn đề khi sử dụng hệ thống, vui lòng liên hệ quản trị viên hoặc giảng viên phụ trách.</p>
+            <p>Môn học: <strong th:text="${subject}"></strong></p>
+            <a th:href="@{/home/index}">← Quay lại trang chủ</a>
+        </section>
+    </main>
+</body>
+
+</html>
