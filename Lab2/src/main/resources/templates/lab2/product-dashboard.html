@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Product Dashboard</title>
+  </head>
+  <body>
+    <h1>DASHBOARD SẢN PHẨM</h1>
+
+    <h3 th:text="${message}"></h3>
+
+    <hr />
+
+    <h2>Sản phẩm nổi bật</h2>
+    <p>
+      Tên:
+      <span th:text="${featuredProduct.name}"></span>
+    </p>
+    <p>
+      Giá:
+      <span th:text="${featuredProduct.price}"></span>
+    </p>
+
+    <hr />
+
+    <h2>Danh sách sản phẩm</h2>
+
+    <table border="1">
+      <tr>
+        <th>Mã</th>
+        <th>Tên</th>
+        <th>Giá</th>
+        <th>Số lượng</th>
+      </tr>
+
+      <tr th:each="p : ${products}">
+        <td th:text="${p.id}"></td>
+        <td th:text="${p.name}"></td>
+        <td th:text="${p.price}"></td>
+        <td th:text="${p.quantity}"></td>
+      </tr>
+    </table>
+
+    <hr />
+
+    <h2>Danh sách loại sản phẩm</h2>
+    <ul>
+      <li th:each="c : ${categories}" th:text="${c}"></li>
+    </ul>
+
+    <p>
+      Tổng số sản phẩm:
+      <b th:text="${totalProducts}"></b>
+    </p>
+
+    <p>
+      Tổng giá trị tồn kho:
+      <b th:text="${totalInventory}"></b>
+    </p>
+
+    <a href="/request-demo.html">Quay lại</a>
+  </body>
+</html>

@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Kết quả tìm kiếm</title>
+  </head>
+  <body>
+    <h1>BÀI 2 - TÌM KIẾM SẢN PHẨM</h1>
+
+    <p>
+      Mã loại sản phẩm:
+      <span th:text="${categoryId}"></span>
+    </p>
+
+    <p>
+      Từ khóa:
+      <span th:text="${keyword}"></span>
+    </p>
+
+    <p>
+      Trang hiện tại:
+      <span th:text="${page}"></span>
+    </p>
+
+    <p>
+      Số lượng mỗi trang:
+      <span th:text="${size}"></span>
+    </p>
+
+    <h3 th:text="${message}"></h3>
+
+    <a href="/request-demo.html">Quay lại</a>
+  </body>
+</html>

@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head><meta charset="UTF-8"><title>Danh sách sản phẩm</title></head>
+<body>
+<h1>Danh sách sản phẩm</h1>
+<table border="1" cellpadding="8">
+<thead><tr><th>Mã</th><th>Tên</th><th>Giá</th><th>Số lượng</th><th>Loại</th></tr></thead>
+<tbody>
+<tr th:each="p : ${products}">
+<td th:text="${p.id}"></td><td th:text="${p.name}"></td>
+<td th:text="${p.price}"></td><td th:text="${p.quantity}"></td>
+<td th:text="${p.categoryId}"></td>
+</tr>
+</tbody>
+</table>
+<a href="/request-demo.html">Quay lại</a>
+</body>
+</html>
